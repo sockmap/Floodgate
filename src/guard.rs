@@ -192,8 +192,16 @@ impl Guard {
         listed(&self.policy.trusted, address)
     }
 
+    pub fn trusted(&self) -> &[Network] {
+        &self.policy.trusted
+    }
+
+    pub fn exempt(&self, address: IpAddr) -> bool {
+        listed(&self.policy.allow, address)
+    }
+
     pub fn ban_remaining(&self, address: IpAddr, now: Instant) -> Option<Duration> {
-        if listed(&self.policy.allow, address) {
+        if self.exempt(address) {
             return None;
         }
         self.state().ban_remaining(&self.key(address), now)
@@ -203,7 +211,7 @@ impl Guard {
         if self.denied(address) {
             return Verdict::Denied;
         }
-        let exempt = listed(&self.policy.allow, address);
+        let exempt = self.exempt(address);
         let key = self.key(address);
         let mut state = self.state();
 
@@ -251,7 +259,7 @@ impl Guard {
     }
 
     pub fn report_slow(&self, address: IpAddr, now: Instant) -> Option<NewBan> {
-        if listed(&self.policy.allow, address) {
+        if self.exempt(address) {
             return None;
         }
         let key = self.key(address);

@@ -22,6 +22,10 @@ impl ClientKey {
         Self(IpNet::new_assert(address, prefix).trunc())
     }
 
+    pub fn covers_exactly(&self, network: &IpNet) -> bool {
+        self.0 == network.trunc()
+    }
+
     pub fn overlaps(&self, networks: &[Network]) -> bool {
         networks
             .iter()
