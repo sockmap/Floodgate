@@ -5,5 +5,5 @@ dist
 .env
 .env.*
 /floodgate.toml
-/dashboard/screenshots
 *.tsbuildinfo
+/dashboard/e2e/shots

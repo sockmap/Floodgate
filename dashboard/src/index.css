@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --ground: #e9eee8;
+  --surface: #fbfcf9;
+  --raised: #f1f5ef;
+  --ink: #12312f;
+  --soft: #4a6662;
+  --line: #d2dcd4;
+  --strong: #12312f;
+  --on-strong: #fbfcf9;
+  --passed: #0a7ea4;
+  --limited: #d08700;
+  --blocked: #b8322a;
+  --alarm: #a3271f;
+  --focus: #0a7ea4;
+  --water: #0a7ea4;
+  --basin: #d6e6e9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0b191a;
+    --surface: #132627;
+    --raised: #1a3132;
+    --ink: #e8efe9;
+    --soft: #a3bab5;
+    --line: #2a4445;
+    --strong: #f0a51e;
+    --on-strong: #12211f;
+    --passed: #2a9cc4;
+    --limited: #c0920c;
+    --blocked: #d63a4a;
+    --alarm: #ff9a8f;
+    --focus: #f0a51e;
+    --water: #2a9cc4;
+    --basin: #1d3a40;
+  }
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-strong: var(--strong);
+  --color-on-strong: var(--on-strong);
+  --color-passed: var(--passed);
+  --color-limited: var(--limited);
+  --color-blocked: var(--blocked);
+  --color-alarm: var(--alarm);
+  --color-focus: var(--focus);
+  --color-water: var(--water);
+  --color-basin: var(--basin);
+  --font-sans: "Barlow", "Segoe UI", sans-serif;
+  --font-sign: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-ground font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background: rgb(6 20 20 / 0.55);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 220ms ease-out both;
+}
