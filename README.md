@@ -16,7 +16,7 @@ It also has no TLS, HTTP/2 or WebSocket support. Put a TLS terminator in front a
 
 ## Build and run
 
-You need Rust 1.88 or newer, and Node 22 or newer for the dashboard. The dashboard is compiled into the binary, so build it first. Without it, the proxy and the API still work.
+You need Rust and, for the dashboard, Node. Floodgate was built and tested on Windows 11 with Rust 1.101 and Node 26; other systems are untested. The dashboard is compiled into the binary, so build it first. Without it, the proxy and the API still work.
 
 ```sh
 cd dashboard
@@ -112,7 +112,7 @@ The integration tests start a real proxy and upstream on 127.0.0.1, ports 41020 
 - rotating forged `X-Forwarded-For` values gains nothing
 - 1,000 distinct clients never occupy more than the configured 50 places
 
-They use several addresses in 127.0.0.0/8. Windows and Linux accept these as they are; macOS needs aliases on `lo0`.
+They use several addresses in 127.0.0.0/8.
 
 `npm run e2e` drives the dashboard in Microsoft Edge against the release binary, with a short local flood. It uses ports 41000 to 41002.
 
