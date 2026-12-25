@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" role="img" aria-label="Floodgate. Hold the surge, pass the stream.">
+  <rect width="360" height="80" rx="12" fill="#12312f"/>
+  <path fill="#fbfcf9" d="M16 16h7v48h-7zM57 16h7v48h-7z"/>
+  <path fill="#f0a51e" d="M27 19h26v7H27zM27 29h26v7H27zM27 39h26v7H27z"/>
+  <path fill="none" stroke="#3fb3d6" stroke-width="4" stroke-linecap="round" d="M28 53c4-3.500 8-3.500 12 0s8 3.500 12 0M28 60.500c4-3.500 8-3.500 12 0s8 3.500 12 0"/>
+  <text x="82" y="44" fill="#fbfcf9" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-size="36" font-weight="600">Floodgate</text>
+  <text x="83" y="63" fill="#a9c4bf" font-family="Barlow,Arial,sans-serif" font-size="13.500">Hold the surge, pass the stream.</text>
+</svg>

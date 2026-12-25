@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Floodgate">
+  <rect width="64" height="64" rx="12" fill="#12312f"/>
+  <path fill="#fbfcf9" d="M10 10h7v44h-7zM47 10h7v44h-7z"/>
+  <path fill="#f0a51e" d="M20 13h24v6H20zM20 21.500h24v6H20zM20 30h24v6H20z"/>
+  <path fill="none" stroke="#3fb3d6" stroke-width="4" stroke-linecap="round" d="M21 44.500c3.700-3.500 7.300-3.500 11 0s7.300 3.500 11 0M21 52c3.700-3.500 7.300-3.500 11 0s7.300 3.500 11 0"/>
+</svg>
