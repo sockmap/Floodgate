@@ -1,0 +1,9 @@
+/target
+node_modules
+dist
+*.log
+.env
+.env.*
+/floodgate.toml
+/dashboard/screenshots
+*.tsbuildinfo
